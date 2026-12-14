@@ -2,7 +2,7 @@ import { Mail, Linkedin, Github, FileText } from 'lucide-react';
 import { profile } from '../data/content';
 import CloudPuff from './CloudPuff';
 
-export default function Hero() {
+export default function Hero({ rainy = false }) {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
@@ -12,6 +12,8 @@ export default function Hero() {
           {/* Left — profile photo */}
           <div className="flex justify-center md:justify-end order-1">
             <div className="relative animate-float">
+              {/* profile photo */}
+
               <div className="absolute inset-0 rounded-full bg-sky-300/50 blur-3xl scale-110" />
               <div className="absolute -inset-3 rounded-full border border-sky-200/60" />
               <img
@@ -33,7 +35,6 @@ export default function Hero() {
               {profile.name}
             </h1>
 
-            {/* Hand-drawn underline — controlled width, tucked under the name */}
             <svg
               className="w-40 md:w-48 h-3 text-sky-500 mb-6 mx-auto md:mx-0 animate-fade-up"
               viewBox="0 0 200 12"
